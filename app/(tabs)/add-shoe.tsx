@@ -18,6 +18,7 @@ export default function AddShoeScreen() {
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [maxMiles, setMaxMiles] = useState("500");
+  const [startingMiles, setStartingMiles] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const { user } = useAuth();
@@ -34,6 +35,12 @@ export default function AddShoeScreen() {
       return;
     }
 
+    const starting = startingMiles ? parseFloat(startingMiles) : 0;
+    if (isNaN(starting) || starting < 0) {
+      Alert.alert("Error", "Starting miles must be a non-negative number");
+      return;
+    }
+
     if (!user) return;
 
     setLoading(true);
@@ -43,6 +50,7 @@ export default function AddShoeScreen() {
       brand: brand.trim() || null,
       model: model.trim() || null,
       max_miles: miles,
+      starting_miles: starting,
       retired: false,
     });
     setLoading(false);
@@ -56,6 +64,7 @@ export default function AddShoeScreen() {
     setBrand("");
     setModel("");
     setMaxMiles("500");
+    setStartingMiles("");
     router.navigate("/(tabs)");
   };
 
@@ -110,6 +119,21 @@ export default function AddShoeScreen() {
           />
         </View>
 
+        <View style={styles.field}>
+          <Text style={styles.label}>Starting Miles</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="0"
+            placeholderTextColor="#999"
+            value={startingMiles}
+            onChangeText={setStartingMiles}
+            keyboardType="decimal-pad"
+          />
+          <Text style={styles.hint}>
+            Miles already on this shoe before tracking
+          </Text>
+        </View>
+
         <Pressable
           style={[styles.button, loading && styles.buttonDisabled]}
           onPress={handleSave}
@@ -147,6 +171,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     backgroundColor: "#fff",
     color: "#000",
+  },
+  hint: {
+    fontSize: 12,
+    color: "#999",
+    marginTop: 4,
   },
   button: {
     backgroundColor: "#2f95dc",

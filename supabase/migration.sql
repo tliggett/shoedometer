@@ -6,6 +6,7 @@ create table public.shoes (
   brand text,
   model text,
   max_miles numeric default 500 not null,
+  starting_miles numeric default 0 not null,
   retired boolean default false not null,
   created_at timestamptz default now() not null,
   updated_at timestamptz default now() not null

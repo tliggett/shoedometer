@@ -37,10 +37,12 @@ export default function ShoeDetailScreen() {
       return;
     }
 
-    setShoe({
+    const shoeData = {
       ...shoeResult.data,
       max_miles: Number(shoeResult.data.max_miles),
-    });
+      starting_miles: Number(shoeResult.data.starting_miles) || 0,
+    };
+    setShoe(shoeData);
 
     const runsData = runsResult.data || [];
     setRuns(
@@ -50,11 +52,11 @@ export default function ShoeDetailScreen() {
       })),
     );
 
-    const total = runsData.reduce(
+    const runMiles = runsData.reduce(
       (sum, r) => sum + Number(r.distance_miles),
       0,
     );
-    setTotalMiles(total);
+    setTotalMiles(shoeData.starting_miles + runMiles);
     setLoading(false);
   }, [id]);
 

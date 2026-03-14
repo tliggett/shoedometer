@@ -54,7 +54,8 @@ export default function ShoesListScreen() {
     const shoesWithMiles: ShoeWithMiles[] = (shoesData || []).map((shoe) => ({
       ...shoe,
       max_miles: Number(shoe.max_miles),
-      total_miles: milesByShoe[shoe.id] || 0,
+      starting_miles: Number(shoe.starting_miles) || 0,
+      total_miles: (Number(shoe.starting_miles) || 0) + (milesByShoe[shoe.id] || 0),
     }));
 
     setShoes(shoesWithMiles);

@@ -5,6 +5,7 @@ export interface Shoe {
   brand: string | null;
   model: string | null;
   max_miles: number;
+  starting_miles: number;
   retired: boolean;
   created_at: string;
   updated_at: string;
